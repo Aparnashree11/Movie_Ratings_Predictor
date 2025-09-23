@@ -199,8 +199,8 @@ cd movie-rating-lab
 EXTERNAL_IP=$(curl -s ifconfig.me)
 echo "VM External IP: $EXTERNAL_IP"
 
-# Update docker-compose.yml with external IP
-sed -i "s/localhost:8000/$EXTERNAL_IP:8000/g" docker-compose.yml
+# Export external IP for Docker usage
+export EXTERNAL_IP=$(curl -s ifconfig.me)
 ```
 
 ### Step 5: Upload Dataset and Train Model (If Needed)
