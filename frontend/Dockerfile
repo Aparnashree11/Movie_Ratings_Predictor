@@ -1,5 +1,4 @@
-# Multi-stage build for React app
-FROM node:18-alpine as build
+FROM node:18-alpine
 
 # Set working directory
 WORKDIR /app
@@ -8,29 +7,29 @@ WORKDIR /app
 COPY package*.json ./
 
 # Install dependencies
-RUN npm ci --only=production
+RUN npm install
 
 # Copy source code
 COPY . .
 
+# Set environment variable for API URL
+ENV REACT_APP_API_URL=http://localhost:8000
+
 # Build the React app
 RUN npm run build
 
-# Production stage with nginx
-FROM nginx:alpine
+# Install serve to run the built app
+RUN npm install -g serve
 
-# Copy built app from build stage
-COPY --from=build /app/build /usr/share/nginx/html
+# Set environment variables
+ENV PORT=3000
 
-# Copy custom nginx config
-COPY nginx.conf /etc/nginx/nginx.conf
-
-# Expose port 3000
+# Expose port
 EXPOSE 3000
 
 # Health check
-HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
     CMD curl -f http://localhost:3000 || exit 1
 
-# Start nginx
-CMD ["nginx", "-g", "daemon off;"]
+# Serve the built React app
+CMD ["serve", "-s", "build", "-l", "3000"]
