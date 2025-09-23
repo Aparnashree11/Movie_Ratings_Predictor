@@ -1,4 +1,4 @@
-# Movie Rating Predictor - AI/ML Application with Docker Deployment
+# Movie Rating Predictor - Lab 1 (Docker Lab)
 
 A full-stack machine learning application that predicts movie ratings using a Random Forest model. Built with FastAPI backend, React frontend, and deployed using Docker containers on Google Cloud VM.
 
